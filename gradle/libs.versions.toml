@@ -1,6 +1,8 @@
 [versions]
 agp = "9.5.3"
 android-compileSdk = "37"
+# Compose 1.13 AARs need the 37.1 minor API level
+android-compileSdkMinor = "1"
 android-minSdk = "24"
 # Android bytecode level — the conventional Android target; higher values break inlining
 # for consumers compiling at 11 (issue #1).

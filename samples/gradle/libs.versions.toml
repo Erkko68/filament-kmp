@@ -1,6 +1,8 @@
 [versions]
 agp = "9.5.3"
 android-compileSdk = "37"
+# Compose 1.13 AARs need the 37.1 minor API level
+android-compileSdkMinor = "1"
 android-minSdk = "24"
 android-targetSdk = "36"
 androidx-activity = "1.13.0"
