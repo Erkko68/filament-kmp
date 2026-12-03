@@ -11,8 +11,7 @@ Each entry is one line; click the version link at the bottom for the full diff.
 ## [Unreleased]
 
 ### Changed
-- **Compose Multiplatform 1.13.0** (`filament-compose`): desktop GPU-to-GPU frame sharing follows skiko 0.156's internals.
-- **Android needs `compileSdk` 37.1**, as Compose 1.13 does.
+- **Compose Multiplatform 1.13.0** (`filament-compose`): desktop GPU-to-GPU frame sharing follows skiko 0.156's internals; Android apps need `compileSdk` 37.1.
 
 ## [0.11.0] — 2026-11-23
 
