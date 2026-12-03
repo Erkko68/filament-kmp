@@ -38,11 +38,11 @@ kotlin {
         val groupStr = project.group.toString()
         val modulePart = project.name.replace("-", ".")
         namespace  = "$groupStr.$modulePart"
-        val sdk = libs.findVersion("android-compileSdk").get().requiredVersion.toInt()
-        val sdkMinor = libs.findVersion("android-compileSdkMinor").get().requiredVersion.toInt()
-        compileSdk { version = release(sdk) { minorApiLevel = sdkMinor } }
-        // Consumers must compile against the same SDK, as Compose requires.
-        aarMetadata { minCompileSdk { version = release(sdk) { minorApiLevel = sdkMinor } } }
+        compileSdk {
+            version = release(libs.findVersion("android-compileSdk").get().requiredVersion.toInt()) {
+                minorApiLevel = libs.findVersion("android-compileSdkMinor").get().requiredVersion.toInt()
+            }
+        }
         minSdk     = libs.findVersion("android-minSdk").get().requiredVersion.toInt()
 
         // Android must NOT inherit the desktop JVM 17 floor: inline functions

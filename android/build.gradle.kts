@@ -17,14 +17,12 @@ val minSdkVersion = libs.versions.android.minSdk.get().toInt()
 
 android {
     namespace = "io.github.erkko68.filament.jni"
-    val sdk = libs.versions.android.compileSdk.get().toInt()
-    val sdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
-    compileSdk { version = release(sdk) { minorApiLevel = sdkMinor } }
-    defaultConfig {
-        minSdk = minSdkVersion
-        // Consumers must compile against the same SDK, as Compose requires.
-        aarMetadata { minCompileSdk { version = release(sdk) { minorApiLevel = sdkMinor } } }
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
     }
+    defaultConfig { minSdk = minSdkVersion }
     val jvmTarget = JavaVersion.toVersion(libs.versions.android.jvmTarget.get())
     compileOptions {
         sourceCompatibility = jvmTarget
