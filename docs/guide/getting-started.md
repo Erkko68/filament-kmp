@@ -8,7 +8,7 @@ There are two ways to use the library. The platform setup in step 3 — JDK floo
 - **Without Compose** — depend on `filament` alone and drive `Engine` / `Renderer` / `SwapChain` yourself, against your own window or fully headless. That route is documented in **[Using the Engine Without Compose](engine.md)**.
 
 > [!NOTE]
-> Filament KMP requires **Kotlin 2.0+** and, for the Desktop/JVM target, **JDK 17+**. `filament-compose` needs **Compose Multiplatform 1.12+** and, on Android, **AGP 9.1+**.
+> Filament KMP requires **Kotlin 2.0+** and, for the Desktop/JVM target, **JDK 17+**. `filament-compose` needs **Compose Multiplatform 1.13+** and, on Android, **AGP 9.1+**.
 
 ## 1. Add the Maven Central repository
 
@@ -57,12 +57,12 @@ See **[Modules](modules.md)** for the full coordinates list, the per-target depe
 
 ### Android
 
-No extra configuration. The native runtime (`io.github.erkko68.filament:filament-jni-android`, `libfilament-c.so` for arm64-v8a, armeabi-v7a, x86_64 and x86) is pulled in transitively. The minimum supported `compileSdk` is **37**.
+No extra configuration. The native runtime (`io.github.erkko68.filament:filament-jni-android`, `libfilament-c.so` for arm64-v8a, armeabi-v7a, x86_64 and x86) is pulled in transitively. The minimum supported `compileSdk` is **37**; `filament-compose` needs **37.1**.
 
 ```kotlin
 // androidApp/build.gradle.kts
 android {
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig { minSdk = 24 }
 }
 ```

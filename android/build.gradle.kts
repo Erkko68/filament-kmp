@@ -17,7 +17,11 @@ val minSdkVersion = libs.versions.android.minSdk.get().toInt()
 
 android {
     namespace = "io.github.erkko68.filament.jni"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
+    }
     defaultConfig { minSdk = minSdkVersion }
     val jvmTarget = JavaVersion.toVersion(libs.versions.android.jvmTarget.get())
     compileOptions {

@@ -25,7 +25,7 @@ Override via `rememberFilamentEngine(backend = Engine.Backend.OPENGL)` or `Engin
 
 - Binds Filament through JNI over the same `c/` wrapper as JVM, iOS and web (`:jni` bindings + `:android` runtime, published as `filament-jni` + `filament-jni-android`), not the upstream `filament-android` AAR.
 - `SurfaceView` is used for rendering; Compose overlays on top are limited (see [Integration Strategies](../compose/integration-strategies.md)). `transparent = true` switches the view to a `TextureView`.
-- Minimum `compileSdk`: **37**. Minimum `minSdk`: **24**.
+- Minimum `compileSdk`: **37** (**37.1** with `filament-compose`). Minimum `minSdk`: **24**.
 
 ### Screen rotation and configuration changes
 
