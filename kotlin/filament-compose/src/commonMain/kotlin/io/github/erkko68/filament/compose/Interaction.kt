@@ -404,8 +404,7 @@ class FlightCameraController internal constructor(
         return manipulator
     }
 
-    // A jump to a throwaway manipulator's pose rather than a rebuild: camutils leaves a new one's velocity
-    // uninitialised (FreeFlightManipulator::mEyeVelocity), and only this one has been flying.
+    // A jump to a throwaway manipulator's pose rather than a rebuild: keeps the tuning, held keys and velocity.
     private fun catchUp() {
         val view = cameraState.viewpoint
         if (view == written) return

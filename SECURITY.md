@@ -10,7 +10,7 @@ reporting; it usually decides *where* a vulnerability belongs.
 ## Supported versions
 
 This project is pre-1.0 and releases frequently, tracking upstream Filament (see
-[README → Versioning & stability](README.md#versioning--stability)). Only the **latest
+[Versioning & Stability](docs/guide/versioning.md)). Only the **latest
 published release** receives security fixes. Older versions are not patched — upgrade to
 the newest version first and confirm the issue still reproduces.
 

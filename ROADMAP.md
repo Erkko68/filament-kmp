@@ -5,13 +5,13 @@
 - **Upstream tracking** — each Filament feature release (1.73 → 1.74 → …) is picked up as a
   minor release following [docs/internals/upgrading-filament.md](docs/internals/upgrading-filament.md);
   upstream point releases and wrapper fixes ship as patches. Minor releases are the ongoing
-  channel — see [README → Versioning & stability](README.md#versioning--stability).
+  channel — see [Versioning & Stability](docs/guide/versioning.md).
 - **Consolidating `filament-compose`** — the Compose API is the one most users touch, and it changed
   in most minor releases while its shape settled: value types, the loader signature, the skybox and
   environment as scene content, `CameraState` owning the camera. That shape is in place now. From
   here, new API comes when users ask for it; needs below the common path go through `FilamentEffect`,
   `onCreate` and the bindings rather than new compose surface; and its API changes only for real pain
-  points or badly designed areas, in small focused steps ([README → What may change](README.md#what-may-change)).
+  points or badly designed areas, in small focused steps ([What may change](docs/guide/versioning.md#what-may-change)).
 - **Path to `1.0.0`** — a major bump marks the public API holding still: several minor releases
   with no compose break, and the known issue backlog worked down. It
   is not tied to any upstream Filament version.

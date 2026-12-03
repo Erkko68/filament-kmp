@@ -83,7 +83,7 @@ reports the public C++ methods (headers and libraries, by symbol) that `c/` does
 
 ## Versioning & releases
 
-The release policy is in [README → Versioning & stability](README.md#versioning--stability). What it means for a change:
+The release policy is in [Versioning & Stability](docs/guide/versioning.md). What it means for a change:
 
 - **Every user-visible change** gets a one-line entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 - **Fixes** must not change the API: they ship in patch releases.

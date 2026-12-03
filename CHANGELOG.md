@@ -4,14 +4,17 @@ All notable changes to this project are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-What a release may break: [README → Versioning & stability](README.md#versioning--stability).
+What a release may break: [Versioning & Stability](docs/guide/versioning.md).
 
 Each entry is one line; click the version link at the bottom for the full diff.
 
 ## [Unreleased]
 
+## [0.11.1] — 2026-12-03
+
 ### Changed
-- **Compose Multiplatform 1.13.0** (`filament-compose`): desktop GPU-to-GPU frame sharing follows skiko 0.156's internals; Android apps need `compileSdk` 37.1.
+- **Compose Multiplatform 1.13.0** (`filament-compose`): desktop GPU-to-GPU frame sharing follows skiko 0.156's internals; on Android it needs `compileSdk` 37.1 (the other modules stay on 37).
+- **Shorter README** (docs): versioning, stability and API shape move to [docs/guide/versioning.md](docs/guide/versioning.md).
 
 ## [0.11.0] — 2026-11-23
 
@@ -71,7 +74,7 @@ Filament 1.80.1, and `filament-compose` screens load with far less UI stall: tex
 
 ## [0.9.0] — 2026-10-23
 
-The `filament-compose` API now covers the common model-viewer path: camera moves, taps that reach the object they hit, screen-anchored labels, capture, material variants and built-in lighting. It is mostly complete from here on and changes only in small, focused steps; see [README → What may change](README.md#what-may-change). Feedback is still very welcome in the [API feedback discussion](https://github.com/Erkko68/filament-kmp/discussions/204).
+The `filament-compose` API now covers the common model-viewer path: camera moves, taps that reach the object they hit, screen-anchored labels, capture, material variants and built-in lighting. It is mostly complete from here on and changes only in small, focused steps; see [What may change](docs/guide/versioning.md#what-may-change). Feedback is still very welcome in the [API feedback discussion](https://github.com/Erkko68/filament-kmp/discussions/204).
 
 Upgrading from 0.8? See the [migration guide](docs/migration/from-0.8.md).
 
@@ -102,7 +105,7 @@ Upgrading from 0.8? See the [migration guide](docs/migration/from-0.8.md).
 ### Changed
 - **Filament 1.79.0** upstream; `MATERIAL_VERSION` is now 79, so recompile every `.filamat` with matc 1.79.0.
 - **`TemporalAntiAliasingOptions.varianceGamma` defaults to 0.7** (`filament`, behavior-breaking), following Filament; it was 1.0, and its range is now [0.6, 1.25].
-- **The `filament-compose` API is mostly complete** (release): it changes, in small focused steps, for real pain points or badly designed areas; see [README → What may change](README.md#what-may-change).
+- **The `filament-compose` API is mostly complete** (release): it changes, in small focused steps, for real pain points or badly designed areas; see [What may change](docs/guide/versioning.md#what-may-change).
 - **Scope and controller interfaces are sealed** (`filament-compose`): `FilamentSceneScope`, `EntityScope`, `FilamentEffectScope`, `GltfInstanceScope` and `CameraController` are implemented only by the library.
 - **Camera controllers work on `CameraState`** (`filament-compose`, **source-breaking**): bookmarks give way to `Viewpoint`s, and map's extent and flight's start-angle parameters come from the state. See the [migration guide](docs/migration/from-0.8.md).
 - **The map controller starts from the `CameraState` pose** (`filament-compose`, behavior-breaking): it no longer puts the camera top-down by itself; set `initialEye` above the target and `initialUp` to -Z.
@@ -449,7 +452,7 @@ Also check: state-creator parameters now seed initial composition only; `Modifie
 - **Test materials load on every target** (tests): `.filamat` blobs are base64-embedded into commonTest at build time, so material/renderable tests run on web, iOS and Android instead of silently skipping.
 
 ### Changed
-- **Dropped the `-beta` suffix** (release): versions are plain `X.Y.Z` — see [README → Versioning & stability](README.md#versioning--stability).
+- **Dropped the `-beta` suffix** (release): versions are plain `X.Y.Z` — see [Versioning & Stability](docs/guide/versioning.md).
 - **Python is no longer a build dependency** (build): the download scripts are pure-JVM Gradle tasks in `build-logic`, and prebuilt downloads are version-aware, so bumping `filaVersion` re-extracts automatically.
 - **`buildSrc` became the `build-logic` included build** (build): convention-plugin edits no longer invalidate the whole task graph.
 - **Public-API surface is CI-enforced** (build): binary-compatibility-validator guards the JVM ABI of the five published modules; API changes must ship a regenerated `apiDump`.
@@ -679,7 +682,8 @@ Published with a misspelled qualifier. Maven Central artifacts are immutable; re
 ## [0.1.0-alpha01] — 2026-05-19
 Initial public release. Targets: Android, iOS (arm64/sim-arm64/x64), JVM (macOS/Linux/Windows), legacy Kotlin/JS. Modules: `filament`, `filament-compose`, `filament-utils`, `gltfio`, `filamat`.
 
-[Unreleased]: https://github.com/Erkko68/filament-kmp/compare/0.11.0...HEAD
+[Unreleased]: https://github.com/Erkko68/filament-kmp/compare/0.11.1...HEAD
+[0.11.1]: https://github.com/Erkko68/filament-kmp/compare/0.11.0...0.11.1
 [0.11.0]: https://github.com/Erkko68/filament-kmp/compare/0.10.1...0.11.0
 [0.10.1]: https://github.com/Erkko68/filament-kmp/compare/0.10.0...0.10.1
 [0.10.0]: https://github.com/Erkko68/filament-kmp/compare/0.9.0...0.10.0
