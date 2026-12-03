@@ -54,8 +54,7 @@ class InteractionTest : ComposeTestFixture() {
      * Mounts a fresh flight controller at the origin and flies FORWARD for one simulated second,
      * returning the distance covered (= the effective move speed in units/s).
      *
-     * Undamped so the upstream mEyeVelocity read-before-write can't bite: FreeFlightManipulator never initialises it,
-     * and with moveDamping = 0 the velocity is assigned, not accumulated. Takes the harness's `setContent`
+     * Undamped so the velocity is assigned, not accumulated, and the distance equals the speed. Takes the harness's `setContent`
      * instead of opening its own scene: `withFilamentScene` returns a `TestResult` that only
      * completes asynchronously on web, so a caller-side harness would read the camera before the
      * body ever ran and report a distance of 0 on js/wasm.
