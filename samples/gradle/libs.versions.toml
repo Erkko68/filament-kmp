@@ -12,7 +12,7 @@ filament = "0.11.1"
 junit = "4.13.2"
 kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
-material3 = "1.9.0"
+material3 = "1.13.0"
 
 [libraries]
 annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
