@@ -62,17 +62,17 @@ copy). Any failure prints a report, asks for an issue and falls back to CPU read
 
 Wrapping a foreign texture on skiko's context is public API (`BackendRenderTarget.makeMetal` /
 `makeDirect3D` / `makeGL` → `Surface.makeFromBackendRenderTarget`). *Finding* Compose's context is
-not: we reach into `SkiaLayer.redrawerManager.redrawer` for its `DirectContext`, draw lock and
-device (the Metal adapter, the D3D12 `DirectXDevice`, the GLX context). Any skiko update can
+not: we reach into `SkiaLayer.frameDriverManager.current.producer.renderer` for its `DirectContext`,
+draw lock and device (the Metal adapter, the D3D12 `DirectXDevice`, the GLX context). Any skiko update can
 reshape those internals; the fallback keeps the app rendering when it does.
 
 **A skiko upgrade alone doesn't remove the reflection.** skiko 0.152 made
 `Canvas.recordingContext` public ([JetBrains/skiko#1219](https://github.com/JetBrains/skiko/pull/1219))
 and 0.154 adds `Canvas.surface` ([#1313](https://github.com/JetBrains/skiko/pull/1313)), but
 Compose Desktop records every draw into a `Picture` that only skiko's internal redrawer replays on
-the GPU, so inside Compose both return `null` (probed on Compose `1.13.0-alpha01`). When Compose
-moves to skiko 0.152 the reflection paths change (the Metal context moves onto `MetalRedrawer`), but
-they're still needed. They go away once Compose exposes a window's GPU context publicly.
+the GPU, so inside Compose both return `null` (probed on Compose `1.13.0-alpha01`). The reflected
+names hold from skiko 0.156 (Compose 1.13) through 0.158; they go away once Compose exposes a
+window's GPU context publicly.
 
 ### Next: skiko's move to Graphite
 
@@ -83,10 +83,12 @@ Vulkan, Dawn):
   `Surface.wrapBackendTexture`, the Graphite way to draw into a foreign texture
   ([#1245](https://github.com/JetBrains/skiko/pull/1245),
   [#1261](https://github.com/JetBrains/skiko/pull/1261)).
-- The AWT redrawers no longer create Ganesh objects natively
-  ([#1266](https://github.com/JetBrains/skiko/pull/1266)), `skiko-graphite-awt` artifacts are
-  published ([#1277](https://github.com/JetBrains/skiko/pull/1277)), and Ganesh is being split into
-  its own `skiko-ganesh` module ([#1301](https://github.com/JetBrains/skiko/pull/1301)).
+- skiko 0.158 split Ganesh into `skiko-ganesh` and the windowing code into `skiko-platform`
+  ([#1301](https://github.com/JetBrains/skiko/pull/1301),
+  [#1292](https://github.com/JetBrains/skiko/pull/1292)), and the Apple-native Metal redrawers now
+  draw through `skiko-gpu`'s `GpuContext` ([#1374](https://github.com/JetBrains/skiko/pull/1374)),
+  with Ganesh still the default.
+- The AWT renderers Compose Desktop uses are all still Ganesh, with no Graphite switch yet.
 
 Once Compose draws its windows with Graphite, Filament's Metal/Vulkan textures can be handed over as
 Graphite `BackendTexture`s, and on Vulkan both sides can share one device on every OS, with no
@@ -101,15 +103,16 @@ wrap on every OS, and the web path joins the same model.
 
 | Layer    | Today                          | Target                  | Status |
 |----------|--------------------------------|-------------------------|--------|
-| skiko    | Ganesh (GL / D3D12 / Metal)    | Graphite (Metal / Vulkan / Dawn) | In progress: graphite modules shipped, AWT redrawers not yet |
+| skiko    | Ganesh (GL / D3D12 / Metal)    | Graphite (Metal / Vulkan / Dawn) | In progress: modules split, Apple-native Metal on `skiko-gpu`; AWT still Ganesh |
 | Filament | OpenGL / Vulkan / Metal        | WebGPU / Dawn           | Experimental, behind a build flag |
 
 ### Track these
 
-- **skiko: Graphite modules and AWT** — [#1245](https://github.com/JetBrains/skiko/pull/1245), [#1266](https://github.com/JetBrains/skiko/pull/1266), [#1301](https://github.com/JetBrains/skiko/pull/1301), [releases](https://github.com/JetBrains/skiko/releases)
+- **skiko: Graphite modules and AWT** — [#1245](https://github.com/JetBrains/skiko/pull/1245), [#1301](https://github.com/JetBrains/skiko/pull/1301), [#1374](https://github.com/JetBrains/skiko/pull/1374), [releases](https://github.com/JetBrains/skiko/releases)
 - **JetBrains internship — Graphite backend support in Skiko** — https://internship.jetbrains.com/projects/1686
+- **SKIKO-1151 — GPU texture interop for external renderers** (the public API that ends the reflection) — https://youtrack.jetbrains.com/issue/SKIKO-1151
 - **SKIKO-549 — Vulkan bindings** — https://youtrack.jetbrains.com/issue/SKIKO-549/Vulkan-bindings
-- **compose-jb #382 — Expose skiko's renderApi** — https://github.com/JetBrains/compose-multiplatform/issues/382
+- **skiko #1274 — GLX → EGL on Linux** (breaks the GLX target; guarded) — https://github.com/JetBrains/skiko/pull/1274
 - **Filament #2054 — WebGPU support** — https://github.com/google/filament/issues/2054
 - **Filament BUILDING** (WebGPU build flag) — https://github.com/google/filament/blob/main/BUILDING.md
 - **google/dawn — native WebGPU** — https://github.com/google/dawn
