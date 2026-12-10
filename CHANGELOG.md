@@ -10,6 +10,19 @@ Each entry is one line; click the version link at the bottom for the full diff.
 
 ## [Unreleased]
 
+## [0.11.2] — 2026-12-10
+
+Filament 1.81.2.
+
+### Added
+- **`Engine.gc()`** (`filament`): reclaims destroyed entities; call it in loops that only use `renderStandaloneView`.
+- **`View.isTighterShadowCasterCullingEnabled`** (`filament`): tighter directional shadow-caster culling, off by default.
+- **`TemporalAntiAliasingOptions.JitterPattern.HALTON_23_SCALED`** (`filament`): Halton 2,3 scaled by upscaling².
+
+### Changed
+- **Built with Kotlin 2.5.0.**
+- **Built-in `StandardMaterial`s recompiled** with 1.81.2's `matc`; `MATERIAL_VERSION` is still 81, so your `.filamat` files keep working.
+
 ## [0.11.1] — 2026-12-03
 
 ### Changed
@@ -682,7 +695,8 @@ Published with a misspelled qualifier. Maven Central artifacts are immutable; re
 ## [0.1.0-alpha01] — 2026-05-19
 Initial public release. Targets: Android, iOS (arm64/sim-arm64/x64), JVM (macOS/Linux/Windows), legacy Kotlin/JS. Modules: `filament`, `filament-compose`, `filament-utils`, `gltfio`, `filamat`.
 
-[Unreleased]: https://github.com/Erkko68/filament-kmp/compare/0.11.1...HEAD
+[Unreleased]: https://github.com/Erkko68/filament-kmp/compare/0.11.2...HEAD
+[0.11.2]: https://github.com/Erkko68/filament-kmp/compare/0.11.1...0.11.2
 [0.11.1]: https://github.com/Erkko68/filament-kmp/compare/0.11.0...0.11.1
 [0.11.0]: https://github.com/Erkko68/filament-kmp/compare/0.10.1...0.11.0
 [0.10.1]: https://github.com/Erkko68/filament-kmp/compare/0.10.0...0.10.1

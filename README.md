@@ -2,7 +2,7 @@
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.erkko68.filament/filament-compose?label=Maven%20Central&color=blue)](https://central.sonatype.com/namespace/io.github.erkko68.filament)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE.md)
-[![Filament](https://img.shields.io/badge/Filament-1.81.0-orange)](https://github.com/google/filament)
+[![Filament](https://img.shields.io/badge/Filament-1.81.2-orange)](https://github.com/google/filament)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?logo=kotlin)](https://kotlinlang.org/docs/multiplatform.html)
 [![Compose Multiplatform](https://img.shields.io/badge/Compose-Multiplatform-4285F4?logo=jetpackcompose)](https://www.jetbrains.com/lp/compose-multiplatform/)
 
@@ -58,8 +58,8 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // Compose integration (pulls in the engine), or just "…:filament:0.11.1" without Compose.
-            implementation("io.github.erkko68.filament:filament-compose:0.11.1")
+            // Compose integration (pulls in the engine), or just "…:filament:0.11.2" without Compose.
+            implementation("io.github.erkko68.filament:filament-compose:0.11.2")
         }
     }
 }
