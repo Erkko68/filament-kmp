@@ -23,6 +23,11 @@ Filament 1.81.2.
 - **Built with Kotlin 2.5.0.**
 - **Built-in `StandardMaterial`s recompiled** with 1.81.2's `matc`; `MATERIAL_VERSION` is still 81, so your `.filamat` files keep working.
 
+### Fixed
+- **Vulkan crash on 32-bit ARM** (`filament`, Android `armeabi-v7a`): SIGBUS creating descriptor-set layouts, fixed upstream in 1.81.1.
+- **`AssetLoader.destroyAsset` frees instance roots' transforms right away** (`gltfio`) instead of waiting for engine GC (upstream #10852).
+- **No compiler warnings under Kotlin 2.5** (build): opt-ins scoped to the targets that define them.
+
 ## [0.11.1] — 2026-12-03
 
 ### Changed
