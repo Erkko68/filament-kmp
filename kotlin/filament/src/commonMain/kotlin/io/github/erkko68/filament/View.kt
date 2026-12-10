@@ -620,6 +620,10 @@ class View @InternalFilamentApi constructor(internal var nativeHandle: NativePoi
     var isShadowingEnabled: Boolean
         get() = FilaView_isShadowingEnabled(nativeHandle)
         set(value) { FilaView_setShadowingEnabled(nativeHandle, value) }
+    /** Culls directional shadow casters tighter to the view frustum. Default: false; avoid with VSM, DPCF, PCSS or shadow mipmaps. */
+    var isTighterShadowCasterCullingEnabled: Boolean
+        get() = FilaView_isTighterShadowCasterCullingEnabled(nativeHandle)
+        set(value) { FilaView_setTighterShadowCasterCullingEnabled(nativeHandle, value) }
     /** Enables screen-space refraction for refractive materials. Default: true. */
     var isScreenSpaceRefractionEnabled: Boolean
         get() = FilaView_isScreenSpaceRefractionEnabled(nativeHandle)

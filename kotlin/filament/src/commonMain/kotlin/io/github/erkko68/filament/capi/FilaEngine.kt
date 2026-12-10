@@ -490,6 +490,9 @@ internal external fun FilaEngine_flushAndWait_uint64_t(self: NativePointer, time
 @ExternalSymbolName("FilaEngine_flush")
 internal external fun FilaEngine_flush(self: NativePointer)
 
+@ExternalSymbolName("FilaEngine_gc")
+internal external fun FilaEngine_gc(self: NativePointer)
+
 @ExternalSymbolName("FilaEngine_isPaused")
 internal external fun FilaEngine_isPaused(self: NativePointer): Boolean
 

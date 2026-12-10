@@ -664,6 +664,10 @@ void FilaEngine_flush(FilaEngine* self) {
     fila::cpp(FILA_NONNULL("FilaEngine_flush", self))->flush();
 }
 
+void FilaEngine_gc(FilaEngine* self) {
+    fila::cpp(FILA_NONNULL("FilaEngine_gc", self))->gc();
+}
+
 bool FilaEngine_isPaused(const FilaEngine* self) {
     return fila::cpp(FILA_NONNULL("FilaEngine_isPaused", self))->isPaused();
 }

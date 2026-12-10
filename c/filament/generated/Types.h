@@ -2344,6 +2344,8 @@ typedef enum FilaTemporalAntiAliasingOptionsJitterPattern {
     FILA_TEMPORAL_ANTI_ALIASING_OPTIONS_JITTER_PATTERN_HALTON_23_X16 = 3,
     /** 32-samples of halton 2,3 */
     FILA_TEMPORAL_ANTI_ALIASING_OPTIONS_JITTER_PATTERN_HALTON_23_X32 = 4,
+    /** Halton 2,3 scaled by upscaling^2 in [8, 128] samples */
+    FILA_TEMPORAL_ANTI_ALIASING_OPTIONS_JITTER_PATTERN_HALTON_23_SCALED = 5,
 } FilaTemporalAntiAliasingOptionsJitterPattern;
 
 // filament::TransparencyMode

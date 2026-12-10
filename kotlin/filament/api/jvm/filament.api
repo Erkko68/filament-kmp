@@ -505,6 +505,7 @@ public final class io/github/erkko68/filament/Engine : java/lang/AutoCloseable {
 	public final fun flush ()V
 	public final fun flushAndWait ()V
 	public final fun flushAndWait (J)Z
+	public final fun gc ()V
 	public final fun getActiveFeatureLevel ()Lio/github/erkko68/filament/Engine$FeatureLevel;
 	public final fun getBackend ()Lio/github/erkko68/filament/Engine$Backend;
 	public final fun getBufferObjectCount ()I
@@ -2353,6 +2354,7 @@ public final class io/github/erkko68/filament/TemporalAntiAliasingOptions$BoxTyp
 }
 
 public final class io/github/erkko68/filament/TemporalAntiAliasingOptions$JitterPattern : java/lang/Enum {
+	public static final field HALTON_23_SCALED Lio/github/erkko68/filament/TemporalAntiAliasingOptions$JitterPattern;
 	public static final field HALTON_23_X16 Lio/github/erkko68/filament/TemporalAntiAliasingOptions$JitterPattern;
 	public static final field HALTON_23_X32 Lio/github/erkko68/filament/TemporalAntiAliasingOptions$JitterPattern;
 	public static final field HALTON_23_X8 Lio/github/erkko68/filament/TemporalAntiAliasingOptions$JitterPattern;
@@ -3009,6 +3011,7 @@ public final class io/github/erkko68/filament/View {
 	public final fun isScreenSpaceRefractionEnabled ()Z
 	public final fun isShadowingEnabled ()Z
 	public final fun isStencilBufferEnabled ()Z
+	public final fun isTighterShadowCasterCullingEnabled ()Z
 	public final fun isTransparentPickingEnabled ()Z
 	public final fun pick (IILkotlin/jvm/functions/Function1;)V
 	public final fun setAmbientOcclusionOptions (Lio/github/erkko68/filament/AmbientOcclusionOptions;)V
@@ -3044,6 +3047,7 @@ public final class io/github/erkko68/filament/View {
 	public final fun setStencilBufferEnabled (Z)V
 	public final fun setStereoscopicOptions (Lio/github/erkko68/filament/StereoscopicOptions;)V
 	public final fun setTemporalAntiAliasingOptions (Lio/github/erkko68/filament/TemporalAntiAliasingOptions;)V
+	public final fun setTighterShadowCasterCullingEnabled (Z)V
 	public final fun setTransparentPickingEnabled (Z)V
 	public final fun setViewport (Lio/github/erkko68/filament/Viewport;)V
 	public final fun setVignetteOptions (Lio/github/erkko68/filament/VignetteOptions;)V

@@ -46,7 +46,11 @@ const char* FilaGltfioFilamentInstance_getMaterialVariantName(const FilaGltfioFi
 FilaGltfioAnimator* FilaGltfioFilamentInstance_getAnimator(FilaGltfioFilamentInstance* self);
 /** Gets the number of skins. */
 uint32_t FilaGltfioFilamentInstance_getSkinCount(const FilaGltfioFilamentInstance* self);
-/** Gets the skin name at skin index. */
+/**
+ * Gets the skin name at skin index.
+ *
+ * Returns null if the skin index is invalid, or if the resources of the asset are not loaded.
+ */
 const char* FilaGltfioFilamentInstance_getSkinNameAt(const FilaGltfioFilamentInstance* self, uint32_t skinIndex);
 /** Gets the number of joints at skin index. */
 uint32_t FilaGltfioFilamentInstance_getJointCountAt(const FilaGltfioFilamentInstance* self, uint32_t skinIndex);

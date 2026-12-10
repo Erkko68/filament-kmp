@@ -69,6 +69,7 @@ class EngineTest {
         assertTrue(engine.destroy(view))
 
         engine.flush()
+        engine.gc() // outside a frame, as upstream requires
         assertTrue(engine.flushAndWait(1_000_000_000L)) // nanoseconds
 
         // A healthy engine reports no unrecoverable (device-lost) failure

@@ -94,6 +94,12 @@ internal external fun FilaView_setShadowingEnabled(self: NativePointer, enabled:
 @ExternalSymbolName("FilaView_isShadowingEnabled")
 internal external fun FilaView_isShadowingEnabled(self: NativePointer): Boolean
 
+@ExternalSymbolName("FilaView_setTighterShadowCasterCullingEnabled")
+internal external fun FilaView_setTighterShadowCasterCullingEnabled(self: NativePointer, enabled: Boolean)
+
+@ExternalSymbolName("FilaView_isTighterShadowCasterCullingEnabled")
+internal external fun FilaView_isTighterShadowCasterCullingEnabled(self: NativePointer): Boolean
+
 @ExternalSymbolName("FilaView_setScreenSpaceRefractionEnabled")
 internal external fun FilaView_setScreenSpaceRefractionEnabled(self: NativePointer, enabled: Boolean)
 
