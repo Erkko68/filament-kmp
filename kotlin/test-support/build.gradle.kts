@@ -8,6 +8,7 @@ plugins {
 }
 
 kotlin {
+    compilerOptions { freeCompilerArgs.add("-Xexpect-actual-classes") }
     android {
         namespace = "io.github.erkko68.filament.testsupport"
         compileSdk {

@@ -210,7 +210,7 @@ class AnimationTest : ComposeTestFixture() {
 
             setContent {}
             waitForIdle()
-            assertTrue(state!!.mixer.tracks.isEmpty(), "the track leaves the mixer with its composition")
+            assertTrue(state.mixer.tracks.isEmpty(), "the track leaves the mixer with its composition")
         }
     }
 

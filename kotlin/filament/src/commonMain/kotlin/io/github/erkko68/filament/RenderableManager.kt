@@ -388,7 +388,8 @@ class RenderableManager @InternalFilamentApi constructor(internal val nativeHand
         fun boneIndicesAndWeights(primitiveIndex: Int, indicesAndWeights: List<FloatArray>): Builder = apply {
             require(indicesAndWeights.all { it.size % 2 == 0 }) { "each vertex's array holds (bone index, weight) pairs, 2 floats each" }
             val pairs = FloatArray(indicesAndWeights.sumOf { it.size })
-            indicesAndWeights.fold(0) { at, v -> v.copyInto(pairs, at); at + v.size }
+            var at = 0
+            for (v in indicesAndWeights) { v.copyInto(pairs, at); at += v.size }
             val counts = IntArray(indicesAndWeights.size) { indicesAndWeights[it].size / 2 }
             FilaRenderableManagerBuilder_boneIndicesAndWeights_FixedCapacityVector(nativeBuilder, primitiveIndex, scope.toInterop(pairs, pairs.size), scope.toInterop(counts, counts.size), counts.size)
         }

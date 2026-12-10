@@ -43,6 +43,8 @@ kotlin {
     wasmJs { browser { testTask { useKarma { useChromeHeadless(); useConfigDirectory(karmaConfig) } } } }
 
     applyDefaultHierarchyTemplate()
+    // JsAny/JsFun interop is experimental since Kotlin 2.5; the web source sets are built on it.
+    sourceSets.matching { n -> listOf("web", "js", "wasmJs").any { n.name.startsWith(it) } }.configureEach { languageSettings.optIn("kotlin.js.ExperimentalWasmJsInterop") }
 
     sourceSets {
         webMain.dependencies {

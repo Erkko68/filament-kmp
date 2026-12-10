@@ -1,7 +1,9 @@
 import buildlogic.filament.linkFilamentCApi
 import buildlogic.platform.IOS_DEPLOYMENT_TARGET
 import buildlogic.platform.hostPlatform
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeCompilation
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinSharedNativeCompilation
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import java.awt.GraphicsEnvironment
@@ -27,8 +29,16 @@ kotlin {
         optIn.add("io.github.erkko68.filament.InternalFilamentApi")
     }
     // Common `external fun`s bind to C through @SymbolName on Native (see interop/Interop.kt), which
-    // needs this opt-in at every use site, commonMain included (as in skiko; KT-46649).
-    sourceSets.all { languageSettings.optIn("kotlin.native.SymbolNameIsInternal") }
+    // needs this opt-in at every use site, commonMain included (as in skiko; KT-46649). Native
+    // compilations only: the marker doesn't exist elsewhere.
+    // JsAny/JsFun interop is experimental since Kotlin 2.5; the web source sets are built on it.
+    sourceSets.matching { n -> listOf("web", "js", "wasmJs").any { n.name.startsWith(it) } }.configureEach { languageSettings.optIn("kotlin.js.ExperimentalWasmJsInterop") }
+    targets.all {
+        compilations.all {
+            if (this is KotlinNativeCompilation || this is KotlinSharedNativeCompilation)
+                compileTaskProvider.configure { compilerOptions.optIn.add("kotlin.native.SymbolNameIsInternal") }
+        }
+    }
 
     // AGP 9 KMP android library (com.android.kotlin.multiplatform.library): the
     // android config lives on the `android` target block inside `kotlin {}`.
@@ -104,6 +114,7 @@ kotlin {
     }
 
     // jniMain: shared by jvm and android, which both reach the C API through JNI.
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
     applyDefaultHierarchyTemplate {
         common {
             group("jni") {

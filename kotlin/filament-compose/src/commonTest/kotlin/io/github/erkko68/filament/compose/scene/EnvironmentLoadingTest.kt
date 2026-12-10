@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
-import kotlin.concurrent.atomics.incrementAndFetch
+import kotlin.concurrent.atomics.plusAssign
 
 /**
  * The async loaders ([rememberHdrEnvironment], [rememberTexture]): bytes arrive from an effect, then
@@ -53,7 +53,7 @@ class EnvironmentLoadingTest {
         frameUntil { environment?.reflections != null }
 
         val reflections = assertNotNull(environment?.reflections)
-        val sky = assertNotNull(environment?.skybox)
+        val sky = assertNotNull(environment.skybox)
         setContent {}
         waitForIdle()
         assertTrue(!engine.isValid(reflections) && !engine.isValid(sky), "disposal destroys the textures")
@@ -83,7 +83,7 @@ class EnvironmentLoadingTest {
         setContent {
             environment = rememberKtxEnvironment(engine = engine, skybox = { TestKtx.skybox }, ibl = { TestKtx.ibl })
         }
-        frameUntil { environment?.reflections != null && environment?.skybox != null }
+        frameUntil { environment?.reflections != null && environment.skybox != null }
 
         val env = assertNotNull(environment)
         assertNotNull(env.irradiance, "cmgen writes spherical harmonics into the IBL")
@@ -201,9 +201,9 @@ class EnvironmentLoadingTest {
         setContent {
             produceState<AutoCloseable?>(null) {
                 loadOwned(onError = null, load = { ByteArray(0) }) {
-                    started.incrementAndFetch()
+                    started += 1
                     withContext(NonCancellable) { gate.await() } // outlasts the cancellation, as a blocking decode does
-                    AutoCloseable { closed.incrementAndFetch() }
+                    AutoCloseable { closed += 1 }
                 }
             }
         }

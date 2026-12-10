@@ -9,5 +9,5 @@ package io.github.erkko68.filament.filamat
  * materials with matc.
  */
 fun MaterialBuilder.Companion.initJs(onReady: () -> Unit) {
-    loadingFilamat.then { onReady(); null }
+    val _ = loadingFilamat.then { onReady(); null }
 }

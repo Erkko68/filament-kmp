@@ -471,9 +471,11 @@ fun rememberFlightCameraController(
     DisposableEffect(controller) { onDispose { controller.manipulator.destroy() } }
     // Self-driving: advance the flight simulation every frame so callers never need a separate loop.
     OnFrame { controller.update(it.deltaSeconds) }
-    // Grab keyboard focus once so WASD works without a click. runCatching guards the case where
-    // Modifier.flightGestures (which attaches this requester to a node) was never applied.
-    LaunchedEffect(focusRequester) { runCatching { focusRequester.requestFocus() } }
+    // Grab keyboard focus once so WASD works without a click. Throws if Modifier.flightGestures
+    // (which attaches this requester to a node) was never applied.
+    LaunchedEffect(focusRequester) {
+        try { focusRequester.requestFocus() } catch (_: IllegalStateException) {}
+    }
     return controller
 }
 

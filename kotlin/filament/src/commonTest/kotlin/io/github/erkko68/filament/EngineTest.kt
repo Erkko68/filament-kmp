@@ -108,7 +108,7 @@ class EngineTest {
         Filament.init()
         Engine.createAsync(Engine.Backend.NOOP) { token = it }
         val deadline = Engine.steadyClockTimeNano + 10_000_000_000L
-        while (token == null && Engine.steadyClockTimeNano < deadline) Unit
+        while (token == null && Engine.steadyClockTimeNano < deadline) {}
         val engine = assertNotNull(Engine.getEngine(assertNotNull(token)))
         assertEquals(Engine.Backend.NOOP, engine.backend)
         Engine.destroy(engine)
