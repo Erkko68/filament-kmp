@@ -597,7 +597,9 @@ class TemporalAntiAliasingOptions {
         /** 16 samples of Halton 2,3. */
         HALTON_23_X16,
         /** 32 samples of Halton 2,3. */
-        HALTON_23_X32
+        HALTON_23_X32,
+        /** Halton 2,3 scaled by upscaling² to 8–128 samples. */
+        HALTON_23_SCALED
     }
     /**
      * History feedback, between 0 (maximum temporal AA) and 1 (no temporal AA). Default: 0.12.

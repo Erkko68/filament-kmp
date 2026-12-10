@@ -69,6 +69,7 @@ class EngineTest {
         assertTrue(engine.destroy(view))
 
         engine.flush()
+        engine.gc() // outside a frame, as upstream requires
         assertTrue(engine.flushAndWait(1_000_000_000L)) // nanoseconds
 
         // A healthy engine reports no unrecoverable (device-lost) failure
@@ -107,7 +108,7 @@ class EngineTest {
         Filament.init()
         Engine.createAsync(Engine.Backend.NOOP) { token = it }
         val deadline = Engine.steadyClockTimeNano + 10_000_000_000L
-        while (token == null && Engine.steadyClockTimeNano < deadline) Unit
+        while (token == null && Engine.steadyClockTimeNano < deadline) {}
         val engine = assertNotNull(Engine.getEngine(assertNotNull(token)))
         assertEquals(Engine.Backend.NOOP, engine.backend)
         Engine.destroy(engine)

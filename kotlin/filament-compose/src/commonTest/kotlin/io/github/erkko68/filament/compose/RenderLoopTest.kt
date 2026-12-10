@@ -4,7 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import io.github.erkko68.filament.compose.internal.FilamentRenderLoop
 import io.github.erkko68.filament.compose.internal.rememberPausedFrameGate
 import io.github.erkko68.filament.compose.testutils.ComposeTestFixture

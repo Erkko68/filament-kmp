@@ -4,7 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import io.github.erkko68.filament.compose.scene.DirectionalLight
 import io.github.erkko68.filament.compose.testutils.ComposeTestFixture
 import io.github.erkko68.filament.compose.testutils.withFilamentScene
@@ -69,7 +69,7 @@ class SceneComposablesTest : ComposeTestFixture() {
         mainClock.advanceTimeByFrame()
         waitForIdle()
         val scene = assertNotNull(handle).scene
-        assertEquals(engine, handle?.engine)
+        assertEquals(engine, handle.engine)
         assertEquals(1, scene.lightCount)
 
         show = false

@@ -124,6 +124,14 @@ bool FilaView_isShadowingEnabled(const FilaView* self) {
     return fila::cpp(FILA_NONNULL("FilaView_isShadowingEnabled", self))->isShadowingEnabled();
 }
 
+void FilaView_setTighterShadowCasterCullingEnabled(FilaView* self, bool enabled) {
+    fila::cpp(FILA_NONNULL("FilaView_setTighterShadowCasterCullingEnabled", self))->setTighterShadowCasterCullingEnabled(enabled);
+}
+
+bool FilaView_isTighterShadowCasterCullingEnabled(const FilaView* self) {
+    return fila::cpp(FILA_NONNULL("FilaView_isTighterShadowCasterCullingEnabled", self))->isTighterShadowCasterCullingEnabled();
+}
+
 void FilaView_setScreenSpaceRefractionEnabled(FilaView* self, bool enabled) {
     fila::cpp(FILA_NONNULL("FilaView_setScreenSpaceRefractionEnabled", self))->setScreenSpaceRefractionEnabled(enabled);
 }

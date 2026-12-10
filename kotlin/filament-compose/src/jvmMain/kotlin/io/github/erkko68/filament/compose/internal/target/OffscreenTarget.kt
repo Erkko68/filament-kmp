@@ -61,7 +61,7 @@ internal class FallbackOffscreenTarget(
     private fun fallBack() {
         onGpu = false
         // A target that failed mid-frame may fail to close too; the readback replaces it either way.
-        runCatching { current.close() }
+        try { current.close() } catch (_: Exception) {}
         current = readback()
     }
 

@@ -174,7 +174,7 @@ class TeardownOrderTest {
                 val i = rememberMaterialInstance(m, engine).also { instance = it }
                 scene = rememberFilamentScene(engine) { Cube(material = i) }
             }
-            while (!pass.resume { false }) Unit
+            while (!pass.resume { false }) {}
             pass.cancel()
         }
         waitForIdle()

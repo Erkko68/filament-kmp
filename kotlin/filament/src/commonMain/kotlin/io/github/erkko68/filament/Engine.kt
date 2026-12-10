@@ -618,6 +618,11 @@ class Engine internal constructor(
     }
     /** Kicks the hardware thread (e.g. the OpenGL, Vulkan or Metal thread) without blocking. */
     fun flush() { platform.makeCurrent(); FilaEngine_flush(nativeHandle) }
+    /**
+     * Runs one garbage-collection cycle and recycles destroyed entity IDs. [Renderer.endFrame] and
+     * [Renderer.skipFrame] call it; loops that only use [Renderer.renderStandaloneView] must call it themselves.
+     */
+    fun gc() = FilaEngine_gc(nativeHandle)
     // Filament's pause needs threads (setPaused panics on single-threaded wasm): tracked locally there.
     private var paused = false
     /** Whether the render thread is paused. Set to pause or resume it. */

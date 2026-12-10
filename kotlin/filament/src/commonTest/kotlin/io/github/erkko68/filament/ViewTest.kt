@@ -85,6 +85,9 @@ class ViewTest : FilamentTestFixture() {
         assertTrue(view.isFrustumCullingEnabled)
         view.isShadowingEnabled = true
         assertTrue(view.isShadowingEnabled)
+        assertFalse(view.isTighterShadowCasterCullingEnabled) // upstream default
+        view.isTighterShadowCasterCullingEnabled = true
+        assertTrue(view.isTighterShadowCasterCullingEnabled)
         view.isScreenSpaceRefractionEnabled = true
         assertTrue(view.isScreenSpaceRefractionEnabled)
         view.isStencilBufferEnabled = true
