@@ -250,9 +250,24 @@ class Renderer @InternalFilamentApi constructor(internal var nativeHandle: Nativ
      *
      * Call this when momentarily skipping frames, for instance if the content of the scene doesn't change.
      *
-     * @param vsyncSteadyClockTimeNano VSYNC time in steady_clock nanoseconds.
+     * @param vsyncSteadyClockTimeNano VSYNC time in steady_clock nanoseconds, or 0 if unavailable.
+     * @param hint Why the frame is skipped; guides transient cache eviction and background work.
      */
-    fun skipFrame(vsyncSteadyClockTimeNano: Long = 0) { makeCurrent(); FilaRenderer_skipFrame(nativeHandle, vsyncSteadyClockTimeNano) }
+    fun skipFrame(vsyncSteadyClockTimeNano: Long = 0, hint: SkipFrameHint = SkipFrameHint.IDLE) {
+        makeCurrent(); FilaRenderer_skipFrame(nativeHandle, vsyncSteadyClockTimeNano, hint.value)
+    }
+
+    /** Why a frame is skipped, so Filament can adjust cache eviction and background work. See [skipFrame]. */
+    enum class SkipFrameHint(internal val value: Int) {
+        /** Content is unchanged: transient caches age out over consecutive skipped frames. */
+        IDLE(0),
+        /** A spurious VSYNC tick (pacing below the refresh rate): caches stay warm. */
+        SPURIOUS(1),
+        /** The display queue is stuffed or the GPU fell behind: caches stay warm, amortized async work is deferred. */
+        DISPLAY_STUFFED(2),
+        /** Rendering stops: unused transient caches are evicted. Wrap in [Engine.flushAndWait] calls to reclaim everything. */
+        RECLAIM_MEMORY(3),
+    }
     /**
      * Check if the current frame should be rendered.
      *

@@ -39,6 +39,7 @@ class RendererTest : FilamentTestFixture() {
         renderer.setRenderingDeadline(1000000L)
         renderer.setVsyncTime(1000000L)
         renderer.skipFrame(1000000L)
+        Renderer.SkipFrameHint.entries.forEach { renderer.skipFrame(hint = it) }
         renderer.setFrameScheduleTime(Engine.steadyClockTimeNano)
         renderer.pauseRenderThread(1_000L)
         assertFalse(renderer.hasGpuFallenBehind)

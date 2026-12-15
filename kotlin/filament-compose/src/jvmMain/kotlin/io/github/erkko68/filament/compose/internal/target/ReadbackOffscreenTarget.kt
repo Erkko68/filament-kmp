@@ -43,7 +43,7 @@ internal class ReadbackOffscreenTarget(
         val image = newest.getAndSet(null)
         if (inFlight.get() >= MAX_IN_FLIGHT) {
             // Keeps the backend polling its fences so the in-flight readbacks complete.
-            renderer.skipFrame(frameTimeNanos)
+            renderer.skipFrame(frameTimeNanos, Renderer.SkipFrameHint.DISPLAY_STUFFED)
             return image
         }
         view.renderTarget = null

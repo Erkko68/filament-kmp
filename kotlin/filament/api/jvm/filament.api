@@ -1998,8 +1998,8 @@ public final class io/github/erkko68/filament/Renderer {
 	public final fun setRenderingDeadline (J)V
 	public final fun setVsyncTime (J)V
 	public final fun shouldRenderFrame ()Z
-	public final fun skipFrame (J)V
-	public static synthetic fun skipFrame$default (Lio/github/erkko68/filament/Renderer;JILjava/lang/Object;)V
+	public final fun skipFrame (JLio/github/erkko68/filament/Renderer$SkipFrameHint;)V
+	public static synthetic fun skipFrame$default (Lio/github/erkko68/filament/Renderer;JLio/github/erkko68/filament/Renderer$SkipFrameHint;ILjava/lang/Object;)V
 	public final fun skipNextFrames (I)V
 }
 
@@ -2059,6 +2059,16 @@ public final class io/github/erkko68/filament/Renderer$FrameRateOptions {
 	public final fun setHistory (I)V
 	public final fun setInterval (I)V
 	public final fun setScaleRate (F)V
+}
+
+public final class io/github/erkko68/filament/Renderer$SkipFrameHint : java/lang/Enum {
+	public static final field DISPLAY_STUFFED Lio/github/erkko68/filament/Renderer$SkipFrameHint;
+	public static final field IDLE Lio/github/erkko68/filament/Renderer$SkipFrameHint;
+	public static final field RECLAIM_MEMORY Lio/github/erkko68/filament/Renderer$SkipFrameHint;
+	public static final field SPURIOUS Lio/github/erkko68/filament/Renderer$SkipFrameHint;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/erkko68/filament/Renderer$SkipFrameHint;
+	public static fun values ()[Lio/github/erkko68/filament/Renderer$SkipFrameHint;
 }
 
 public final class io/github/erkko68/filament/RgbType : java/lang/Enum {

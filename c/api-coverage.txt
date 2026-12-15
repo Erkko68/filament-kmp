@@ -1806,7 +1806,7 @@ wrapped   FilaRenderer_setRenderingDeadline_int64_t = void filament::Renderer::s
 unwrapped FilaRenderer_setRenderingDeadline_time_point = void filament::Renderer::setRenderingDeadline(std::chrono::steady_clock::time_point monotonic_clock)
 wrapped   FilaRenderer_setVsyncTime = void filament::Renderer::setVsyncTime(uint64_t steadyClockTimeNano)
 wrapped   FilaRenderer_shouldRenderFrame = bool filament::Renderer::shouldRenderFrame() const
-wrapped   FilaRenderer_skipFrame = void filament::Renderer::skipFrame(uint64_t vsyncSteadyClockTimeNano)
+wrapped   FilaRenderer_skipFrame = void filament::Renderer::skipFrame(uint64_t vsyncSteadyClockTimeNano, SkipFrameHint hint)
 wrapped   FilaRenderer_skipNextFrames = void filament::Renderer::skipNextFrames(size_t frameCount)
 wrapped   FilaScene_addEntities = void filament::Scene::addEntities(const utils::Entity * _Nonnull entities, size_t count)
 skipped   FilaScene_addEntities = void filament::Scene::addEntities(utils::Slice<const utils::Entity> entities)  -- .*\(.*utils::Slice.*\)
@@ -2235,7 +2235,7 @@ wrapped   FilaVsmShadowOptions_setMsaaSamples = uint8_t filament::VsmShadowOptio
 
 # Each enum value and class constant of that API: the Kotlin API declares it (declared) or doesn't (undeclared);
 # untyped: Kotlin has no declaration of the enum's, or the constant's owner's, name.
-# 581 declared, 0 undeclared, 0 untyped
+# 581 declared, 0 undeclared, 1 untyped
 
 declared   IBLPrefilterContext::Kernel::D_GGX
 declared   filamat::MaterialBuilder::OutputTarget::COLOR
@@ -2364,6 +2364,7 @@ declared   filament::RenderableManager::Builder::GeometryType::STATIC_BOUNDS
 declared   filament::RenderableManager::Builder::GeometryType::STATIC
 declared   filament::RenderableManager::Builder::Result::Error
 declared   filament::RenderableManager::Builder::Result::Success
+untyped    filament::Renderer::SkipFrameHint
 declared   filament::RgbType::sRGB
 declared   filament::RgbType::LINEAR
 declared   filament::RgbaType::sRGB

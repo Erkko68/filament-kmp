@@ -11,7 +11,7 @@ import io.github.erkko68.filament.interop.*
  * (`CLOCK_MONOTONIC` on Android, which `System.nanoTime()` reads there). In each VSYNC callback:
  * ```
  * if (pacer.setupFrame(tick) != FramePacer.FrameStatus.ACCEPTED) return // yield to keep the cadence
- * if (pacer.hasGpuFallenBehind(renderer)) { renderer.skipFrame(tick.baseTime); return }
+ * if (pacer.hasGpuFallenBehind(renderer)) { renderer.skipFrame(tick.baseTime, Renderer.SkipFrameHint.DISPLAY_STUFFED); return }
  * pacer.applyPresentationTime(renderer)
  * if (renderer.beginFrame(swapChain)) { renderer.render(view); renderer.endFrame() }
  * ```
