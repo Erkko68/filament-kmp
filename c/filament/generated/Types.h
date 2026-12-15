@@ -2223,6 +2223,60 @@ typedef enum FilaRenderableManagerBuilderResult {
     FILA_RENDERABLE_MANAGER_BUILDER_RESULT_SUCCESS = 0,
 } FilaRenderableManagerBuilderResult;
 
+// filament::Renderer::SkipFrameHint
+/**
+ * Hints informing Filament why a frame is being skipped so it can adjust cache eviction and
+ * asynchronous background work accordingly.
+ *
+ * @see skipFrame()
+ */
+typedef enum FilaRendererSkipFrameHint {
+    /**
+     * The client is temporarily idle (for example, when scene content has not changed).
+     * Transient caches age out gradually over consecutive skipped frames, and queued
+     * asynchronous operations continue to run.
+     */
+    FILA_RENDERER_SKIP_FRAME_HINT_IDLE = 0,
+    /**
+     * The frame is skipped on a spurious VSYNC tick, such as when pacing below the display
+     * refresh rate (see FramePacer::FrameStatus::SKIPPED_SPURIOUS). Transient caches are kept
+     * warm for the next rendered frame, and queued asynchronous operations continue to run.
+     */
+    FILA_RENDERER_SKIP_FRAME_HINT_SPURIOUS = 1,
+    /**
+     * The frame is skipped because the display queue is stuffed or the GPU has fallen behind
+     * (see FramePacer::PacingStatus::DISPLAY_STUFFED and hasGpuFallenBehind()). Transient
+     * caches are kept warm for the next rendered frame, and amortized asynchronous operations
+     * are deferred to avoid adding GPU load while the pipeline drains.
+     */
+    FILA_RENDERER_SKIP_FRAME_HINT_DISPLAY_STUFFED = 2,
+    /**
+     * The client is stopping rendering and wants unused transient caches (such as FrameGraph
+     * textures and staging buffers) evicted immediately without blocking.
+     *
+     * Because command execution is asynchronous and in-flight GPU frames retain references to
+     * transient resources until completion, a single non-blocking call may not free resources
+     * used by frames still executing on the GPU. To synchronously reclaim all transient memory
+     * before returning (for example, when pausing rendering or handling a system memory trim
+     * callback), drain the GPU before and after calling skipFrame():
+     *
+     * @if JAVA
+     * ~~~~~~~~~~~{.java}
+     * engine.flushAndWait(); // wait for in-flight GPU work to finish
+     * renderer.skipFrame(0, Renderer.SkipFrameHint.RECLAIM_MEMORY); // queue cache eviction
+     * engine.flushAndWait(); // wait for eviction to complete
+     * ~~~~~~~~~~~
+     * @else
+     * ~~~~~~~~~~~{.cpp}
+     * engine->flushAndWait(); // wait for in-flight GPU work to finish
+     * renderer->skipFrame(0, Renderer::SkipFrameHint::RECLAIM_MEMORY); // queue cache eviction
+     * engine->flushAndWait(); // wait for eviction to complete
+     * ~~~~~~~~~~~
+     * @endif
+     */
+    FILA_RENDERER_SKIP_FRAME_HINT_RECLAIM_MEMORY = 3,
+} FilaRendererSkipFrameHint;
+
 // filament::RgbType
 /** types of RGB colors */
 typedef enum FilaRgbType {

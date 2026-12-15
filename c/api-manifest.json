@@ -1585,7 +1585,7 @@
 {"name":"FilaRenderer_getClearOptions","returns":"void","params":[["self","ptr"],["out","ptr"]]},
 {"name":"FilaRenderer_getEngine","returns":"ptr","params":[["self","ptr"]]},
 {"name":"FilaRenderer_setVsyncTime","returns":"void","params":[["self","ptr"],["steadyClockTimeNano","i64"]]},
-{"name":"FilaRenderer_skipFrame","returns":"void","params":[["self","ptr"],["vsyncSteadyClockTimeNano","i64"]]},
+{"name":"FilaRenderer_skipFrame","returns":"void","params":[["self","ptr"],["vsyncSteadyClockTimeNano","i64"],["hint","i32"]]},
 {"name":"FilaRenderer_shouldRenderFrame","returns":"bool","params":[["self","ptr"]]},
 {"name":"FilaRenderer_beginFrame","returns":"bool","params":[["self","ptr"],["swapChain","ptr"],["vsyncSteadyClockTimeNano","i64"]]},
 {"name":"FilaRenderer_setPresentationTime_int64_t","returns":"void","params":[["self","ptr"],["monotonic_clock_ns","i64"]]},

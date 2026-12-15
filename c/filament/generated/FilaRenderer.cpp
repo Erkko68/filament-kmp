@@ -260,8 +260,8 @@ void FilaRenderer_setVsyncTime(FilaRenderer* self, uint64_t steadyClockTimeNano)
     fila::cpp(FILA_NONNULL("FilaRenderer_setVsyncTime", self))->setVsyncTime(steadyClockTimeNano);
 }
 
-void FilaRenderer_skipFrame(FilaRenderer* self, uint64_t vsyncSteadyClockTimeNano) {
-    fila::cpp(FILA_NONNULL("FilaRenderer_skipFrame", self))->skipFrame(vsyncSteadyClockTimeNano);
+void FilaRenderer_skipFrame(FilaRenderer* self, uint64_t vsyncSteadyClockTimeNano, FilaRendererSkipFrameHint hint) {
+    fila::cpp(FILA_NONNULL("FilaRenderer_skipFrame", self))->skipFrame(vsyncSteadyClockTimeNano, static_cast<filament::Renderer::SkipFrameHint>(hint));
 }
 
 bool FilaRenderer_shouldRenderFrame(const FilaRenderer* self) {

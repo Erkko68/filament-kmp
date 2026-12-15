@@ -94,7 +94,7 @@ internal class GlxOffscreenTarget private constructor(
         val slot = slots.firstOrNull { it !in inFlight } ?: run {
             // The GL backend checks its GPU fences (the probes) only when it ticks, in beginFrame or
             // skipFrame: without a free slot, skip the frame so the in-flight probes can complete.
-            renderer.skipFrame(frameTimeNanos)
+            renderer.skipFrame(frameTimeNanos, Renderer.SkipFrameHint.DISPLAY_STUFFED)
             return image
         }
         view.renderTarget = slot.target

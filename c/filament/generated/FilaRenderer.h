@@ -234,9 +234,12 @@ void FilaRenderer_setVsyncTime(FilaRenderer* self, uint64_t steadyClockTimeNano)
  * Call skipFrame when momentarily skipping frames, for instance if the content of the
  * scene doesn't change.
  *
- * @param vsyncSteadyClockTimeNano
+ * @param vsyncSteadyClockTimeNano VSYNC timestamp in nanoseconds, or 0 if unavailable.
+ * @param hint Intent hint guiding transient cache eviction and background work.
+ *
+ * @see SkipFrameHint
  */
-void FilaRenderer_skipFrame(FilaRenderer* self, uint64_t vsyncSteadyClockTimeNano);
+void FilaRenderer_skipFrame(FilaRenderer* self, uint64_t vsyncSteadyClockTimeNano, FilaRendererSkipFrameHint hint);
 /**
  * Returns true if the current frame should be rendered.
  *

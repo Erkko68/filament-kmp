@@ -197,7 +197,7 @@ internal external fun FilaRenderer_getEngine(self: NativePointer): NativePointer
 internal external fun FilaRenderer_setVsyncTime(self: NativePointer, steadyClockTimeNano: Long)
 
 @ExternalSymbolName("FilaRenderer_skipFrame")
-internal external fun FilaRenderer_skipFrame(self: NativePointer, vsyncSteadyClockTimeNano: Long)
+internal external fun FilaRenderer_skipFrame(self: NativePointer, vsyncSteadyClockTimeNano: Long, hint: Int)
 
 @ExternalSymbolName("FilaRenderer_shouldRenderFrame")
 internal external fun FilaRenderer_shouldRenderFrame(self: NativePointer): Boolean
