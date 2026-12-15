@@ -10,6 +10,20 @@ Each entry is one line; click the version link at the bottom for the full diff.
 
 ## [Unreleased]
 
+## [0.12.0] — 2026-12-15
+
+Filament 1.82.0.
+
+> [!WARNING]
+> **Recompile your materials** — `MATERIAL_VERSION` 81 → 82. Any `.filamat` you ship must be rebuilt with 1.82.0's `matc`; the engine rejects blobs from another version. The built-in `StandardMaterial`s ship recompiled.
+
+### Added
+- **`Renderer.skipFrame(hint = …)`** (`filament`): `SkipFrameHint` (`IDLE`, `SPURIOUS`, `DISPLAY_STUFFED`, `RECLAIM_MEMORY`) tells Filament why a frame is skipped; the default `IDLE` keeps the old behaviour.
+
+### Changed
+- **Filament 1.82.0** upstream; `MATERIAL_VERSION` is now 82, so recompile every `.filamat` with matc 1.82.0. Vulkan materials are about 15% smaller.
+- **Desktop Compose skips frames as `DISPLAY_STUFFED`** (`filament-compose`) while readbacks are in flight, keeping transient caches warm.
+
 ## [0.11.2] — 2026-12-10
 
 Filament 1.81.2.
@@ -700,7 +714,8 @@ Published with a misspelled qualifier. Maven Central artifacts are immutable; re
 ## [0.1.0-alpha01] — 2026-05-19
 Initial public release. Targets: Android, iOS (arm64/sim-arm64/x64), JVM (macOS/Linux/Windows), legacy Kotlin/JS. Modules: `filament`, `filament-compose`, `filament-utils`, `gltfio`, `filamat`.
 
-[Unreleased]: https://github.com/Erkko68/filament-kmp/compare/0.11.2...HEAD
+[Unreleased]: https://github.com/Erkko68/filament-kmp/compare/0.12.0...HEAD
+[0.12.0]: https://github.com/Erkko68/filament-kmp/compare/0.11.2...0.12.0
 [0.11.2]: https://github.com/Erkko68/filament-kmp/compare/0.11.1...0.11.2
 [0.11.1]: https://github.com/Erkko68/filament-kmp/compare/0.11.0...0.11.1
 [0.11.0]: https://github.com/Erkko68/filament-kmp/compare/0.10.1...0.11.0
