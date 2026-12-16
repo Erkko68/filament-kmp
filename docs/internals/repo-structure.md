@@ -72,7 +72,7 @@ flowchart TB
 
 ## Build System
 
-The project uses **Gradle (Kotlin DSL)** for dependency management and build orchestration; the convention plugins and build tasks live in `build-logic/`.
+The project uses **Gradle (Kotlin DSL)** for dependency management and build orchestration; the convention plugins and build tasks live in `build-logic/`. [The Build](build.md) walks through the task graph with diagrams.
 
 Everything native goes through `build-logic`'s `buildlogic.*` tooling:
 
