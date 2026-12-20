@@ -40,6 +40,7 @@ docs/
 ## Internals (for contributors)
 
 - **[Repository Structure](internals/repo-structure.md)** — how the C API, the Kotlin modules, the per-platform runtimes (`jni/`, `desktop/`, `android/`, `web/`) and the prebuilts fit together.
+- **[The Build](internals/build.md)** — how Gradle turns Filament's headers and libraries into the published artifacts: convention plugins, the native pipeline, code generation, CI and release.
 - **[The Generated C API](internals/c-api.md)** — how the `Fila*` C API is generated from Filament's C++ headers: scope, type mappings, hand-written leftovers, `apiGaps`.
 - **[Native Bindings](internals/bindings.md)** — how the common Kotlin API calls the C API on each platform, and the rules at that boundary.
 - **[Upgrading the Filament Version](internals/upgrading-filament.md)** — bumping `filaVersion`: scoping the diff, refreshing prebuilts, regenerating, adapting the Kotlin API, verifying.
