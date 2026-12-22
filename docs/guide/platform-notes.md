@@ -119,18 +119,22 @@ The web targets call the same C API as JVM and iOS (`c/`), compiled with Emscrip
 `filament-kmp.wasm` (filament + gltfio + filament-utils). The `:web` module holds the generated
 Kotlin externals; it is a transitive dependency, nothing to add by hand.
 
-Webpack doesn't pick up klib resources in downstream apps, so the runtime files ship as assets on
-each [GitHub release](https://github.com/Erkko68/filament-kmp/releases). Download the ones matching
-your filament-kmp version into your app's `src/webMain/resources/`:
+Webpack doesn't pick up klib resources in downstream apps, so the runtime files come from the
+`io.github.erkko68.filament` Gradle plugin instead, as Compose does with `skiko.wasm`. Applied to
+the app module, it unpacks the `web-runtime` artifact of its own version into the resources of every
+js and wasmJs target:
 
-| File | Needed for |
+| File | Served when |
 | :--- | :--- |
-| `filament-kmp.js` + `filament-kmp.wasm` | Everything (always) |
-| `filamat-kmp.js` + `filamat-kmp.wasm` | Only runtime material compilation (`MaterialBuilder`) |
+| `filament-kmp.js` + `filament-kmp.wasm` | Always |
+| `filamat-kmp.js` + `filamat-kmp.wasm` | The app depends on `filamat` (runtime material compilation) |
 
-Load the `.js` files with `<script>` tags before your app bundle. Each `.js` fetches its `.wasm`
-from the same directory. Always use the files from the same release as the library: the externals
-and the wasm exports must match.
+`Filament.initJs` and `MaterialBuilder.initJs` add the `<script>` tag for their `.js` themselves, and
+each `.js` fetches its `.wasm` from the same directory. Keep the plugin on the library's version: the
+externals and the wasm exports must match.
+
+Without the plugin, download the same files from the matching
+[GitHub release](https://github.com/Erkko68/filament-kmp/releases) into `src/webMain/resources/`.
 
 ### API coverage
 
@@ -153,8 +157,8 @@ upstream bugs in Filament's WebGL backend, not binding gaps.
 
 ### Runtime material compilation (filamat)
 
-`MaterialBuilder` works on web through a separate, optional `filamat-kmp.wasm` (~6.4 MB). Serve
-`filamat-kmp.js` + `.wasm` next to `filament-kmp.js`, then call `MaterialBuilder.initJs { MaterialBuilder.init() }`
+`MaterialBuilder` works on web through a separate, optional `filamat-kmp.wasm` (~6.4 MB), which the
+Gradle plugin serves once you depend on `filamat`. Call `MaterialBuilder.initJs { MaterialBuilder.init() }`
 before building materials.
 
 Limits:

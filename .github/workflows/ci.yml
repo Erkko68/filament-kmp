@@ -169,7 +169,7 @@ jobs:
           ./gradlew jsTest
       - name: Build web sample
         working-directory: samples
-        run: ./gradlew :webApp:compileKotlinJs
+        run: ./gradlew :webApp:compileKotlinJs :webApp:jsProcessResources
       - name: Summarize failed tests
         if: failure()
         shell: bash
@@ -202,7 +202,7 @@ jobs:
           ./gradlew wasmJsTest
       - name: Build web sample
         working-directory: samples
-        run: ./gradlew :webApp:compileKotlinWasmJs
+        run: ./gradlew :webApp:compileKotlinWasmJs :webApp:wasmJsProcessResources
       - name: Summarize failed tests
         if: failure()
         shell: bash

@@ -8,9 +8,8 @@ rootProject.name = "Samples"
 // 1. Remove this `includeBuild` block.
 // 2. The project will then resolve Filament dependencies from Maven Central.
 //    Ensure the desired version is specified in your `gradle/libs.versions.toml`.
-// 3. For the `webApp` sample, download `filament-kmp.{js,wasm}` and `filamat-kmp.{js,wasm}` from
-//    the matching GitHub release into webApp/src/webMain/resources, and drop the umbrella
-//    `resources.srcDir`/`dependsOn` lines from webApp/build.gradle.kts.
+// 3. Remove the matching `includeBuild` in pluginManagement, and give the webApp's
+//    `io.github.erkko68.filament` plugin the same version.
 includeBuild("../") {
     name = "filament-umbrella"
     dependencySubstitution {
@@ -23,6 +22,8 @@ includeBuild("../") {
 }
 
 pluginManagement {
+    // The same build, for the io.github.erkko68.filament plugin.
+    includeBuild("../") { name = "filament-umbrella" }
     repositories {
         google {
             mavenContent {

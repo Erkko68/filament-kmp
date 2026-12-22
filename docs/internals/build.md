@@ -88,7 +88,8 @@ flowchart LR
     RJ --> DJ[":desktop jar<br/>FilamentLoader + per-OS/arch variants"]
     RJO --> DJ
     AND["libfilament-c.so ×4"] -->|"jniLibs"| AAR[":android AAR"]
-    WEB["*.wasm + *.js"] -->|"GitHub release assets"| GH["release download"]
+    WEB["*.wasm + *.js"] -->|":web-runtime"| WR["web-runtime jar"]
+    WR -->|"io.github.erkko68.filament plugin"| APP["app resources"]
     WEB -->|"stage*Wasm"| TEST["js / wasmJs test resources"]
 ```
 
@@ -100,8 +101,10 @@ flowchart LR
   platforms' libraries from CI artifacts.
 - **Android:** plain CMake tasks feed AGP's `jniLibs`. AGP's `externalNativeBuild` isn't used,
   so configuring the build never needs an SDK.
-- **Web:** the wasm files can't ride in a klib (webpack never sees klib resources), so apps
-  download them from the GitHub release. Tests stage them into Karma's resources.
+- **Web:** the wasm files can't ride in a klib (webpack never sees klib resources), so
+  `:web-runtime` jars them and the `io.github.erkko68.filament` Gradle plugin (`gradle-plugin/`)
+  unpacks that jar into the app's resources, as Compose does with skiko. Tests stage them into
+  Karma's resources.
 
 ## Code generation
 

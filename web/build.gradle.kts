@@ -10,8 +10,8 @@ plugins {
 
 // Web runtime: filament-kmp.{js,wasm} and filamat-kmp.{js,wasm} (c/ + CMakeLists.txt here, Emscripten), which
 // export the Fila* C API, and the Kotlin side (webMain) that loads them and moves data across the boundary.
-// The wasm files aren't packed in the klib (webpack never sees klib resources): apps take them from the
-// GitHub release.
+// The wasm files aren't packed in the klib (webpack never sees klib resources): :web-runtime jars them for the
+// io.github.erkko68.filament Gradle plugin, which unpacks them into apps.
 
 val cmakeBuild = registerCApiBuild("cmakeBuild", FilamentTarget.WASM) {
     targets.addAll("filament-web", "filamat-web")

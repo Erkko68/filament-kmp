@@ -21,8 +21,8 @@ import org.w3c.dom.HTMLElement
  * fun main() = FilamentApp { App() }
  * ```
  *
- * The hosting `index.html` only needs to load `filament-kmp.js` before the
- * application script — no `<div id="root">` is required.
+ * The hosting `index.html` only needs the application script: no `<div id="root">` or
+ * `filament-kmp.js` tag is required.
  */
 fun FilamentApp(content: @Composable () -> Unit) {
     Filament.initJs {

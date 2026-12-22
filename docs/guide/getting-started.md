@@ -161,6 +161,134 @@ Enable the experimental Compose JS canvas flag:
 org.jetbrains.compose.experimental.jscanvas.enabled=true
 ```
 
+Apply the `io.github.erkko68.filament` plugin to the web app module, on the same version as the library. It serves `filament-kmp.js` + `.wasm` with your app (and `filamat-kmp.*` when you depend on `filamat`), since webpack never sees klib resources:
+
+```kotlin
+// webApp/build.gradle.kts
+plugins {
+    // ...kotlinMultiplatform, composeMultiplatform, composeCompiler
+    id("io.github.erkko68.filament") version "0.12.0"
+}
+
+kotlin {
+    js { browser(); binaries.executable() }
+    wasmJs { browser(); binaries.executable() }
+}
+```
+
+The plugin is on Maven Central: if `pluginManagement.repositories` in `settings.gradle.kts` doesn't list `mavenCentral()`, add it. Coming from downloaded runtime files, delete them from `src/webMain/resources/`: `processResources` fails on the duplicates.
+
+**`index.html`.** Only your app script: the runtime adds its own `<script>` tags. The `FilamentApp` helper (used in the entry point below) loads the wasm, injects the root element, sets up the stacking context (so Compose overlays like buttons layer correctly), and mounts the canvas:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    </style>
+</head>
+<body>
+    <script src="webApp.js"></script>
+</body>
+</html>
+```
+
+Entry point:
+
+```kotlin
+// androidApp/src/androidMain/kotlin/MainActivity.kt
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        setContent { App() }
+    }
+}
+```
+
+Recommended: keep the `Activity`, and with it the engine and every loaded asset, alive across rotation and other configuration changes. Otherwise each one tears the scene down and loads it again.
+
+```xml
+<!-- androidApp/src/androidMain/AndroidManifest.xml -->
+<activity
+    android:name=".MainActivity"
+    android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation">
+```
+
+Compose still reacts to the new configuration; see [Screen rotation and configuration changes](platform-notes.md#screen-rotation-and-configuration-changes) for what this changes.
+
+### iOS
+
+The native Filament libraries ship in the Kotlin/Native klib, so there's nothing to download manually. Just declare the framework in your `iosMain` source set as usual:
+
+```kotlin
+kotlin {
+    // Published Apple targets: iosArm64 (device) and iosSimulatorArm64. There is no iosX64.
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "Shared"
+            isStatic = true
+        }
+    }
+}
+```
+
+In Xcode, link the produced `Shared.framework` from your app target. Entry point:
+
+```swift
+// iosApp/ContentView.swift
+import SwiftUI
+import shared
+
+struct ComposeView: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> UIViewController {
+        MainViewControllerKt.MainViewController()
+    }
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
+}
+
+struct ContentView: View {
+    var body: some View {
+        ComposeView().ignoresSafeArea()
+    }
+}
+```
+
+### JVM / Desktop
+
+The Compose Desktop plugin handles the rest. The native runtime (`io.github.erkko68.filament:filament-jni-desktop`
+plus a per-platform `filament-jni-runtime-<os>-<arch>` jar) comes in transitively, and any JDK 17+ runs it — no
+toolchain or bytecode-target setup beyond what Compose Desktop already needs. Before packaging per-platform
+installers, see [what Gradle actually downloads](modules.md#what-gradle-actually-downloads).
+
+Entry point:
+
+```kotlin
+// desktopApp/src/jvmMain/kotlin/Main.kt
+fun main() {
+    singleWindowApplication(title = "My App") {
+        App()
+    }
+}
+```
+
+Frames reach Compose through a CPU readback by default; to keep them on the GPU, see the experimental
+[GPU-to-GPU frame sharing](platform-notes.md#gpu-to-gpu-frame-sharing-experimental).
+
+### Web / WASM
+
+> [!NOTE]
+> The web API matches the other platforms; the remaining limits come from WebGL and single-threaded wasm (see [Platform Notes](platform-notes.md#web--wasm)).
+
+Enable the experimental Compose JS canvas flag:
+
+```properties
+# gradle.properties
+org.jetbrains.compose.experimental.jscanvas.enabled=true
+```
+
 ```kotlin
 // webApp/build.gradle.kts
 kotlin {

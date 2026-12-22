@@ -39,3 +39,8 @@ include(":desktop:runtime-windows-x64")
 include(":desktop:runtime-windows-arm64")
 include(":android") // libfilament-c.so per ABI
 include(":web")     // filament-kmp/filamat-kmp wasm runtimes + their Kotlin loader
+include(":web-runtime") // those runtimes as a jar, for the Gradle plugin
+project(":web-runtime").projectDir = file("web/runtime")
+
+// Gradle plugin for apps: unpacks :web-runtime into their web resources.
+include(":gradle-plugin")

@@ -4,8 +4,9 @@ Builds the C API ([`c/`](../c)) with Emscripten, loads it, and gives the `js` an
 `Fila*` exports. No embind, no upstream `filament.js`.
 
 Published as **`io.github.erkko68.filament:web`** and pulled in by every `:kotlin:*` web target. The
-`.js`/`.wasm` files are **not** in the klib (webpack never sees klib resources); apps take them from the
-GitHub release (see [getting started](../docs/guide/getting-started.md)).
+`.js`/`.wasm` files are **not** in the klib (webpack never sees klib resources): [`runtime/`](runtime) publishes them as
+`web-runtime`, which the [`io.github.erkko68.filament` Gradle plugin](../gradle-plugin) unpacks into apps (see
+[getting started](../docs/guide/getting-started.md)).
 
 | File | Contents |
 | :--- | :--- |

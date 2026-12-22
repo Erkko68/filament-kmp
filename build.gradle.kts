@@ -17,7 +17,8 @@ apiValidation {
     ignoredProjects += listOf(
         "test-support", // internal test helpers, not published
         // Native runtimes: interop plumbing, not a curated API.
-        "web", "jni", "android", "desktop",
+        "web", "web-runtime", "jni", "android", "desktop",
+        "gradle-plugin", // build tooling, not library API
         "runtime-macos-arm64", "runtime-linux-x64", "runtime-linux-arm64", "runtime-windows-x64", "runtime-windows-arm64",
     )
 }

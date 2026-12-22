@@ -55,7 +55,7 @@ val fila: FilamentModule
 
 private val loading: Promise<FilamentModule> by lazy {
     published()?.let { m -> Promise { resolve, _ -> adopt(m); resolve(m) } }
-        ?: createFilamentModule().then { m -> publish(m); adopt(m); m }
+        ?: instantiateRuntime("filament-kmp.js", "createFilamentModule").then { m -> publish(m); adopt(m); m }
 }
 
 // The module installs its Fila* exports as globals itself (web/src/wasm/fila-globals.js).
@@ -66,8 +66,21 @@ private fun adopt(module: FilamentModule) {
 /** Instantiates filament-kmp.wasm once; resolves with the instance behind [fila]. */
 fun loadFilament(): Promise<FilamentModule> = loading
 
-/** Global factory defined by filament-kmp.js (`-sMODULARIZE -sEXPORT_NAME=createFilamentModule`). */
-private external fun createFilamentModule(): Promise<FilamentModule>
+/**
+ * Calls the Emscripten factory `globalThis[factory]` (`-sMODULARIZE -sEXPORT_NAME`), first adding
+ * `<script src="[src]">` (resolved against the page) when the page didn't load it.
+ */
+fun instantiateRuntime(src: String, factory: String): Promise<FilamentModule> = js("""
+    (globalThis[factory] ? Promise.resolve() : new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = function () {
+            reject(new Error('Could not load ' + src + ': apply the io.github.erkko68.filament Gradle plugin, or serve it next to the page.'));
+        };
+        document.head.appendChild(script);
+    })).then(function () { return globalThis[factory](); })
+""")
 
 private fun published(): FilamentModule? = js("globalThis.filamentKmp || null")
 private fun publish(module: FilamentModule): Unit = js("globalThis.filamentKmp = module")
