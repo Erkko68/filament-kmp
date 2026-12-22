@@ -15,6 +15,7 @@ Each entry is one line; click the version link at the bottom for the full diff.
 
 ### Changed
 - **The web runtime adds its own `<script>` tags** (`filament`, `filamat`): `index.html` needs only the app script; existing tags keep working.
+- **`filament-compose` no longer depends on `filamat`** (source-breaking): add `io.github.erkko68.filament:filamat` yourself if you use `MaterialBuilder`.
 
 ## [0.12.0] — 2026-12-15
 
