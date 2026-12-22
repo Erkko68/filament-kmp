@@ -204,6 +204,8 @@ import io.github.erkko68.filament.compose.FilamentApp
 fun main() = FilamentApp { App() }
 ```
 
+`FilamentApp(configure = { … })` takes the same settings as Compose's `ComposeViewport`, such as `isA11YEnabled`.
+
 If you use `MaterialBuilder`, load the compiler before using it: `MaterialBuilder.initJs { MaterialBuilder.init() }`.
 
 ## 4. Your first scene

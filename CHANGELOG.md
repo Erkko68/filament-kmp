@@ -12,6 +12,7 @@ Each entry is one line; click the version link at the bottom for the full diff.
 
 ### Added
 - **`io.github.erkko68.filament` Gradle plugin**: applied to a web app, it serves `filament-kmp.{js,wasm}` (and `filamat-kmp.*` when the app depends on `filamat`) from the new `web-runtime` artifact, so no downloads (delete the old copies from your resources); see [Getting Started → Web](docs/guide/getting-started.md#web--wasm).
+- **`FilamentApp(configure = …)`** (`filament-compose`): forwards `ComposeViewportConfiguration` to `ComposeViewport`, e.g. `isA11YEnabled` or `fontFallbackUrl` ([#265](https://github.com/Erkko68/filament-kmp/discussions/265)).
 
 ### Changed
 - **The web runtime adds its own `<script>` tags** (`filament`, `filamat`): `index.html` needs only the app script; existing tags keep working.

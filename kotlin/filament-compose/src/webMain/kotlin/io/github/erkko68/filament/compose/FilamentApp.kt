@@ -1,9 +1,8 @@
-@file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
-
 package io.github.erkko68.filament.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.window.ComposeViewport
+import androidx.compose.ui.window.ComposeViewportConfiguration
 import io.github.erkko68.filament.Filament
 import kotlinx.browser.document
 import org.w3c.dom.HTMLElement
@@ -14,7 +13,7 @@ import org.w3c.dom.HTMLElement
  * Handles the full lifecycle:
  * 1. Loads filament-kmp.wasm (see [io.github.erkko68.filament.Filament.initJs])
  * 2. Creates a full-viewport root element in the DOM
- * 3. Mounts a [ComposeViewport] and renders [content]
+ * 3. Mounts a [ComposeViewport], set up by [configure], and renders [content]
  *
  * Usage:
  * ```kotlin
@@ -24,7 +23,10 @@ import org.w3c.dom.HTMLElement
  * The hosting `index.html` only needs the application script: no `<div id="root">` or
  * `filament-kmp.js` tag is required.
  */
-fun FilamentApp(content: @Composable () -> Unit) {
+fun FilamentApp(
+    configure: ComposeViewportConfiguration.() -> Unit = {},
+    content: @Composable () -> Unit,
+) {
     Filament.initJs {
         val root = (document.createElement("div") as HTMLElement).apply {
             style.width = "100%"
@@ -33,6 +35,6 @@ fun FilamentApp(content: @Composable () -> Unit) {
             style.zIndex = "0"
         }
         document.body?.appendChild(root)
-        ComposeViewport(root) { content() }
+        ComposeViewport(root, configure) { content() }
     }
 }
