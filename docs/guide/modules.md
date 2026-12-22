@@ -36,7 +36,7 @@ What differs is the extra platform setup around it:
 | **Android** | `io.github.erkko68.filament:filament` | Nothing. The native runtime `io.github.erkko68.filament:filament-jni-android` (AAR, all four ABIs) comes in transitively. `compileSdk 37`, `minSdk 24`. |
 | **JVM / Desktop** (macOS, Windows, Linux) | same | **JDK 17+**. The native runtime `io.github.erkko68.filament:filament-jni-desktop` is transitive — nothing to add by hand. See [narrowing the natives](#what-gradle-actually-downloads). |
 | **iOS** (`iosArm64`, `iosSimulatorArm64`) | same | Nothing. The Filament static libraries are inside the klib. Link your framework as `isStatic = true`. |
-| **Web** (`js`, `wasmJs`) | same | `filament-kmp.js` + `.wasm` (and `filamat-kmp.*` for `MaterialBuilder`) from the GitHub release, copied into `src/webMain/resources/` — they are **not** pulled in by Gradle. See [Platform Notes](platform-notes.md#filament-kmpjs-and-wasm-bundle). |
+| **Web** (`js`, `wasmJs`) | same | The `io.github.erkko68.filament` Gradle plugin in the app module, which serves `filament-kmp.js` + `.wasm` (and `filamat-kmp.*` when you depend on `filamat`). See [Platform Notes](platform-notes.md#filament-kmpjs-and-wasm-bundle). |
 
 > [!NOTE]
 > Published Apple targets are **`iosArm64`** and **`iosSimulatorArm64`** only. There is no

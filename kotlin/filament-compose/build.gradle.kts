@@ -57,7 +57,6 @@ kotlin {
             api(project(":kotlin:filament"))
             api(project(":kotlin:filament-utils"))
             api(project(":kotlin:gltfio"))
-            api(project(":kotlin:filamat"))
             api(libs.compose.runtime)
             api(libs.compose.foundation)
             api(libs.compose.ui)
@@ -66,6 +65,7 @@ kotlin {
         // since in jvmMain it would publish the build host's runtime to every consumer.
         jvmTest.dependencies {
             implementation(compose.desktop.currentOs)
+            implementation(project(":kotlin:filamat")) // ColdStartTest times MaterialBuilder.init
         }
         commonTest.dependencies {
             implementation(libs.compose.uiTest)

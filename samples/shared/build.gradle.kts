@@ -54,6 +54,7 @@ kotlin {
             api(libs.filament.compose)
             api(libs.utils)
             api(libs.gltfio)
+            api(libs.filamat) // RuntimeMaterialScene
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

@@ -161,24 +161,24 @@ Enable the experimental Compose JS canvas flag:
 org.jetbrains.compose.experimental.jscanvas.enabled=true
 ```
 
+Apply the `io.github.erkko68.filament` plugin to the web app module, on the same version as the library. It serves `filament-kmp.js` + `.wasm` with your app (and `filamat-kmp.*` when you depend on `filamat`), since webpack never sees klib resources:
+
 ```kotlin
 // webApp/build.gradle.kts
+plugins {
+    // ...kotlinMultiplatform, composeMultiplatform, composeCompiler
+    id("io.github.erkko68.filament") version "0.12.0"
+}
+
 kotlin {
     js { browser(); binaries.executable() }
     wasmJs { browser(); binaries.executable() }
 }
 ```
 
-**Runtime files.** Download `filament-kmp.js` and `filament-kmp.wasm` from the [GitHub release](https://github.com/Erkko68/filament-kmp/releases) matching your filament-kmp version into `src/webMain/resources/`. Add `filamat-kmp.js` + `filamat-kmp.wasm` too if you compile materials at runtime with `MaterialBuilder`. They aren't pulled in by Gradle, because webpack never sees klib resources.
+The plugin is on Maven Central: if `pluginManagement.repositories` in `settings.gradle.kts` doesn't list `mavenCentral()`, add it. Coming from downloaded runtime files, delete them from `src/webMain/resources/`: `processResources` fails on the duplicates.
 
-```bash
-V=<filament-kmp version>
-for f in filament-kmp.js filament-kmp.wasm; do
-  curl -fLo src/webMain/resources/$f https://github.com/Erkko68/filament-kmp/releases/download/$V/$f
-done
-```
-
-**`index.html`.** Load `filament-kmp.js` before your app script. The `FilamentApp` helper (used in the entry point below) loads the wasm, injects the root element, sets up the stacking context (so Compose overlays like buttons layer correctly), and mounts the canvas:
+**`index.html`.** Only your app script: the runtime adds its own `<script>` tags. The `FilamentApp` helper (used in the entry point below) loads the wasm, injects the root element, sets up the stacking context (so Compose overlays like buttons layer correctly), and mounts the canvas:
 
 ```html
 <!DOCTYPE html>
@@ -190,8 +190,6 @@ done
     </style>
 </head>
 <body>
-    <script src="filament-kmp.js"></script>
-    <!-- <script src="filamat-kmp.js"></script>  only for MaterialBuilder -->
     <script src="webApp.js"></script>
 </body>
 </html>
@@ -205,6 +203,8 @@ import io.github.erkko68.filament.compose.FilamentApp
 
 fun main() = FilamentApp { App() }
 ```
+
+`FilamentApp(configure = { … })` takes the same settings as Compose's `ComposeViewport`, such as `isA11YEnabled`.
 
 If you use `MaterialBuilder`, load the compiler before using it: `MaterialBuilder.initJs { MaterialBuilder.init() }`.
 

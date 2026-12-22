@@ -98,8 +98,8 @@ jobs:
           pattern: c-*
           path: c-artifacts/
           merge-multiple: true
-      # Every project with a publication publishes: the kotlin modules, :jni, :android, :web, :desktop and
-      # its runtime jars (which take the other platforms' libraries from -PcArtifactsDir).
+      # Every project with a publication publishes: the kotlin modules, :jni, :android, :web, :web-runtime,
+      # :gradle-plugin, :desktop and its runtime jars (which take the other platforms' libraries from -PcArtifactsDir).
       - name: Publish to Maven Central
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVENCENTRAL_USERNAME }}
@@ -113,8 +113,7 @@ jobs:
             -PcArtifactsDir=${{ github.workspace }}/c-artifacts \
             publishAllPublicationsToMavenCentralRepository
 
-      # Web apps serve these next to their bundle (klib resources don't reach webpack), so
-      # each release carries them as assets; see docs/guide/getting-started.md.
+      # Also release assets, for web apps that don't apply the io.github.erkko68.filament plugin.
       - name: Build web runtime assets
         run: ./gradlew :web:stageFilamentWasm :web:stageFilamatWasm
 

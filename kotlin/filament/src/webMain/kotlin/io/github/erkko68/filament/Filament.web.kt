@@ -8,7 +8,7 @@ actual object Filament {
     }
 
     /**
-     * Loads filament-kmp.wasm (the page must include `filament-kmp.js`). [onReady] fires once the
+     * Loads filament-kmp.wasm, adding `filament-kmp.js` to the page if it isn't there. [onReady] fires once the
      * module is instantiated; all Filament API usage must happen inside or after it. Calling this
      * again is safe — later calls resolve with the already-loaded module.
      */
