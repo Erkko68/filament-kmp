@@ -10,9 +10,11 @@ Each entry is one line; click the version link at the bottom for the full diff.
 
 ## [Unreleased]
 
+## [0.12.1] — 2026-12-23
+
 ### Added
-- **`io.github.erkko68.filament` Gradle plugin**: applied to a web app, it serves `filament-kmp.{js,wasm}` (and `filamat-kmp.*` when the app depends on `filamat`) from the new `web-runtime` artifact, so no downloads (delete the old copies from your resources); see [Getting Started → Web](docs/guide/getting-started.md#web--wasm).
-- **`FilamentApp(configure = …)`** (`filament-compose`): forwards `ComposeViewportConfiguration` to `ComposeViewport`, e.g. `isA11YEnabled` or `fontFallbackUrl` ([#265](https://github.com/Erkko68/filament-kmp/discussions/265)).
+- **`io.github.erkko68.filament` Gradle plugin**: applied to a web app, it serves `filament-kmp.{js,wasm}` (and `filamat-kmp.*` when the app depends on `filamat`) from the new `web-runtime` artifact, so no downloads (delete the old copies from your resources); see [Getting Started → Web](docs/guide/getting-started.md#web--wasm). Apps without the plugin can keep using the files on each GitHub release.
+- **`FilamentApp(configure = …)`** (`filament-compose`): forwards `ComposeViewportConfiguration` to `ComposeViewport`, e.g. `isA11YEnabled` or `fontFallbackUrl`. Suggested by [@cloudigits](https://github.com/cloudigits) in [#265](https://github.com/Erkko68/filament-kmp/discussions/265).
 
 ### Changed
 - **The web runtime adds its own `<script>` tags** (`filament`, `filamat`): `index.html` needs only the app script; existing tags keep working.
@@ -722,7 +724,8 @@ Published with a misspelled qualifier. Maven Central artifacts are immutable; re
 ## [0.1.0-alpha01] — 2026-05-19
 Initial public release. Targets: Android, iOS (arm64/sim-arm64/x64), JVM (macOS/Linux/Windows), legacy Kotlin/JS. Modules: `filament`, `filament-compose`, `filament-utils`, `gltfio`, `filamat`.
 
-[Unreleased]: https://github.com/Erkko68/filament-kmp/compare/0.12.0...HEAD
+[Unreleased]: https://github.com/Erkko68/filament-kmp/compare/0.12.1...HEAD
+[0.12.1]: https://github.com/Erkko68/filament-kmp/compare/0.12.0...0.12.1
 [0.12.0]: https://github.com/Erkko68/filament-kmp/compare/0.11.2...0.12.0
 [0.11.2]: https://github.com/Erkko68/filament-kmp/compare/0.11.1...0.11.2
 [0.11.1]: https://github.com/Erkko68/filament-kmp/compare/0.11.0...0.11.1

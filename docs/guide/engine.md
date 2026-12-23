@@ -19,9 +19,9 @@ Use this path when you are:
 ```kotlin
 // build.gradle.kts — no Compose plugin required
 commonMain.dependencies {
-    implementation("io.github.erkko68.filament:filament:0.12.0")
-    implementation("io.github.erkko68.filament:gltfio:0.12.0")        // optional
-    implementation("io.github.erkko68.filament:filament-utils:0.12.0") // optional
+    implementation("io.github.erkko68.filament:filament:0.12.1")
+    implementation("io.github.erkko68.filament:gltfio:0.12.1")        // optional
+    implementation("io.github.erkko68.filament:filament-utils:0.12.1") // optional
 }
 ```
 
