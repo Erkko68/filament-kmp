@@ -162,8 +162,8 @@ val template = Material.Builder().payload(package.data).build(engine)
 ```
 
 > [!NOTE]
-> On Web the compiler is a separate, optional `filamat-kmp.wasm` (~6.4 MB): serve it and call
-> `MaterialBuilder.initJs` first. It has a 4 MB stack and blocks the main thread — see
+> On Web the compiler is a separate, optional `filamat-kmp.wasm` (~6.4 MB), which the Gradle plugin
+> serves once you depend on `filamat`; call `MaterialBuilder.initJs` first. It has a 4 MB stack and blocks the main thread — see
 > [Platform Notes — Web](../guide/platform-notes.md#runtime-material-compilation-filamat).
 
 > [!TIP]
